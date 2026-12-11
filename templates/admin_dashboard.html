@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block titulo %}Painel Administrativo · Portal Saúde & Bem-Estar{% endblock %}
+{% block conteudo %}
+<div class="saudacao">
+  <h1>Painel Administrativo</h1>
+  <p class="texto-suave" style="margin:0;">Indicadores do sistema e gestão de usuários cadastrados no Firestore.</p>
+</div>
+
+<section class="indicadores">
+  <div class="indicador"><div class="rotulo">Total de usuários</div><div class="valor">{{ indicadores.total_usuarios }}</div></div>
+  <div class="indicador"><div class="rotulo">Usuários ativos</div><div class="valor">{{ indicadores.ativos }}</div></div>
+  <div class="indicador"><div class="rotulo">Administradores</div><div class="valor">{{ indicadores.admins }}</div></div>
+  <div class="indicador"><div class="rotulo">Registros de medidas</div><div class="valor">{{ indicadores.registros }}</div></div>
+</section>
+
+<section class="card">
+  <div class="card-titulo"><h2>Gestão de Usuários</h2></div>
+  <p class="card-sub">Ative/desative contas e altere o perfil entre usuário comum e administrador.</p>
+
+  {% if usuarios %}
+  <div class="tabela-wrap">
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th>Nome</th><th>E-mail</th><th>Idade / Sexo</th><th>Perfil</th><th>Status</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in usuarios %}
+          {% set eu = (u.user_id == usuario_sessao.user_id) %}
+          <tr>
+            <td>{{ u.nome }}{% if eu %} <span class="badge badge-cinza">você</span>{% endif %}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.idade }} / {{ 'M' if u.sexo == 1 else 'F' }}</td>
+            <td><span class="badge {{ 'badge-azul' if u.role == 'admin' else 'badge-cinza' }}">{{ u.role }}</span></td>
+            <td><span class="badge {{ 'badge' if u.ativo else 'badge-perigo' }}">{{ 'Ativo' if u.ativo else 'Inativo' }}</span></td>
+            <td>
+              <div class="acoes">
+                <form method="post" action="{{ url_for('admin.alternar_perfil', user_id=u.user_id) }}">
+                  <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-outline" type="submit" {{ 'disabled' if eu }}>
+                    {{ 'Tornar user' if u.role == 'admin' else 'Tornar admin' }}
+                  </button>
+                </form>
+                <form method="post" action="{{ url_for('admin.alternar_ativo', user_id=u.user_id) }}"
+                      data-confirmar="{{ 'Desativar' if u.ativo else 'Reativar' }} o usuário {{ u.nome }}?">
+                  <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm {{ 'btn-perigo' if u.ativo else 'btn' }}" type="submit" {{ 'disabled' if eu }}>
+                    {{ 'Desativar' if u.ativo else 'Ativar' }}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="vazio">Nenhum usuário cadastrado ainda.</div>
+  {% endif %}
+</section>
+{% endblock %}

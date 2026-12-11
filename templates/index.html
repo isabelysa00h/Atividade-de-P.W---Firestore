@@ -1,19 +1,66 @@
-<head>
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+{% extends 'base.html' %}
+{% block conteudo %}
+<section class="hero">
+  <h1>Acompanhe sua saúde e evolução corporal</h1>
+  <p>Ferramentas simples e baseadas em ciência para monitorar seu bem-estar.</p>
+</section>
 
-<body>
-    <div class="App">
-        <header class="App-header">
-            <img src="{{ url_for('static', filename='Octocat.png') }}" class="App-logo" alt="logo" />
-            <p>
-                GitHub Codespaces <span class="heart">♥️</span> Flask
-            </p>
-            <p class="small">
-                Edit <code>templates/index.html</code> and refresh to see your changes!
-            </p>
-        </header>
+<section class="card" style="max-width: 820px; margin: 0 auto;">
+  <div class="card-titulo"><h2>⚡ Calculadora Rápida</h2></div>
+  <p class="card-sub">Calcule IMC e percentual de gordura na hora. O resultado não é salvo — crie uma conta para registrar seu histórico.</p>
+
+  <form method="post" action="{{ url_for('public.calcular') }}" class="stack">
+    <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="campo">
+        <label for="peso">Peso (kg)</label>
+        <input type="number" id="peso" name="peso" step="0.1" min="20" max="400" placeholder="70" required value="{{ valores.get('peso', '') }}">
+      </div>
+      <div class="campo">
+        <label for="altura">Altura (m)</label>
+        <input type="number" id="altura" name="altura" step="0.01" min="0.5" max="2.5" placeholder="1,75" required value="{{ valores.get('altura', '') }}">
+      </div>
+      <div class="campo">
+        <label for="idade">Idade</label>
+        <input type="number" id="idade" name="idade" min="1" max="120" placeholder="30" required value="{{ valores.get('idade', '') }}">
+      </div>
+      <div class="campo">
+        <label for="sexo">Sexo</label>
+        <select id="sexo" name="sexo" required>
+          <option value="masculino" {{ 'selected' if valores.get('sexo') == 'masculino' }}>Masculino</option>
+          <option value="feminino" {{ 'selected' if valores.get('sexo') == 'feminino' }}>Feminino</option>
+        </select>
+      </div>
     </div>
-</body>
+    <div class="centro">
+      <button class="btn" type="submit">Calcular IMC e Gordura</button>
+    </div>
+  </form>
 
-</html>
+  {% if resultado %}
+    <div class="metricas" aria-live="polite">
+      <div class="metrica">
+        <div class="rotulo">IMC</div>
+        <div class="valor">{{ resultado.imc }}</div>
+        <div class="classe">{{ resultado.classificacao_imc }}</div>
+      </div>
+      <div class="metrica">
+        <div class="rotulo">% Gordura (Deurenberg)</div>
+        <div class="valor">{{ resultado.percentual_gordura }}%</div>
+        <div class="classe">{{ resultado.classificacao_gordura }}</div>
+      </div>
+      <div class="metrica">
+        <div class="rotulo">Peso ideal (IMC 22)</div>
+        <div class="valor">{{ resultado.peso_ideal.central }} kg</div>
+        <div class="classe">Faixa {{ resultado.peso_ideal.minimo }} – {{ resultado.peso_ideal.maximo }} kg</div>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<section class="grid-3 mt-1" style="margin-top: 2rem;">
+  <div class="card feature"><div class="icone">🧮</div><h3>Cálculos Científicos</h3><p class="texto-suave">IMC pela OMS e gordura corporal pela fórmula de Deurenberg.</p></div>
+  <div class="card feature"><div class="icone">🎯</div><h3>Histórico &amp; Metas</h3><p class="texto-suave">Acompanhe a evolução ao longo do tempo e defina objetivos realistas.</p></div>
+  <div class="card feature"><div class="icone">📸</div><h3>Evolução Fotográfica</h3><p class="texto-suave">Registre fotos a cada medição e compare sua transformação.</p></div>
+</section>
+{% endblock %}

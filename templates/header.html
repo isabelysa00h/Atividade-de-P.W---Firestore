@@ -1,0 +1,26 @@
+<nav class="navbar">
+  <div class="inner">
+    <a class="brand" href="{{ url_for('public.index') }}">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="">
+      Portal Saúde &amp; Bem-Estar
+    </a>
+
+    <div class="nav-links">
+      <a href="{{ url_for('public.index') }}" class="{{ 'ativo' if request.endpoint == 'public.index' }}">Início</a>
+      <a href="{{ url_for('public.sobre') }}" class="{{ 'ativo' if request.endpoint == 'public.sobre' }}">Sobre</a>
+
+      {% if usuario_sessao %}
+        <a href="{{ url_for('user.dashboard') }}" class="{{ 'ativo' if request.endpoint == 'user.dashboard' }}">Meu Painel</a>
+        <a href="{{ url_for('user.perfil') }}" class="{{ 'ativo' if request.endpoint == 'user.perfil' }}">Perfil</a>
+        {% if usuario_sessao.role == 'admin' %}
+          <a href="{{ url_for('admin.dashboard') }}" class="{{ 'ativo' if request.endpoint == 'admin.dashboard' }}">Admin</a>
+        {% endif %}
+        <span class="nav-user">Olá, {{ usuario_sessao.nome.split(' ')[0] }}</span>
+        <a href="{{ url_for('auth.logout') }}">Sair ⇥</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" class="{{ 'ativo' if request.endpoint == 'auth.login' }}">Entrar</a>
+        <a href="{{ url_for('auth.register') }}" class="destaque {{ 'ativo' if request.endpoint == 'auth.register' }}">Cadastrar</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>

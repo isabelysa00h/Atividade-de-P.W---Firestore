@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titulo %}Entrar · Portal Saúde & Bem-Estar{% endblock %}
+{% block conteudo %}
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <div class="centro"><h2 style="margin-bottom: 0.25rem;">Entrar no Portal</h2>
+      <p class="card-sub">Acesse seu painel e seu histórico.</p></div>
+
+    <form method="post" action="{{ url_for('auth.login') }}" class="stack">
+      <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token() }}">
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" value="{{ email }}" autocomplete="email" required>
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <div class="senha-wrapper">
+          <input type="password" id="senha" name="senha" autocomplete="current-password" required data-caps-alerta="aviso-caps-login">
+          <button type="button" class="btn-olho" data-toggle-senha="senha" aria-label="Mostrar senha">👁</button>
+        </div>
+        <div id="aviso-caps-login" class="alerta-caps" role="alert">⚠️ Atenção: Caps Lock ativado!</div>
+      </div>
+      <button class="btn btn-bloco" type="submit">Entrar</button>
+    </form>
+
+    <p class="auth-rodape">Não tem uma conta? <a href="{{ url_for('auth.register') }}">Cadastre-se</a></p>
+  </div>
+</div>
+{% endblock %}

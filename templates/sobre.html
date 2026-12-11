@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block titulo %}Sobre · Portal Saúde & Bem-Estar{% endblock %}
+{% block conteudo %}
+<section class="card centro">
+  <h1 style="color: var(--verde-escuro); margin-top: 0;">Sobre o Portal Saúde &amp; Bem-Estar</h1>
+  <p style="font-size: 1.1rem; max-width: 720px; margin: 0 auto;">
+    Democratizar o acompanhamento de saúde preventiva, composição corporal e metas pessoais com base científica.
+  </p>
+</section>
+
+<section class="grid-3" style="margin-top: 1.5rem;">
+  <div class="card feature"><div class="icone">🧮</div><h3>Cálculos Científicos</h3><p class="texto-suave">Métricas corporais confiáveis baseadas em fórmulas validadas academicamente: IMC (OMS) e Deurenberg.</p></div>
+  <div class="card feature"><div class="icone">📈</div><h3>Histórico &amp; Metas Personalizadas</h3><p class="texto-suave">Acompanhe a evolução ao longo do tempo e defina objetivos realistas e alcançáveis.</p></div>
+  <div class="card feature"><div class="icone">📸</div><h3>Evolução Fotográfica Cronológica</h3><p class="texto-suave">Armazene e compare registros visuais de suas transformações com segurança e privacidade.</p></div>
+</section>
+
+<section class="card" style="margin-top: 1.5rem;">
+  <h2 class="centro" style="color: var(--verde-escuro);">Equipe Desenvolvedora &amp; Tecnologias</h2>
+  <div class="grid-2" style="margin-top: 1rem;">
+    <div class="card card-sm" style="display:flex; gap:0.8rem; align-items:center;">
+      <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="" style="width:48px;height:48px;border-radius:50%;">
+      <div><strong>Maykol Silva</strong><br><span class="texto-suave">Full-Stack Python/Flask</span></div>
+    </div>
+    <div class="card card-sm" style="display:flex; gap:0.8rem; align-items:center;">
+      <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="" style="width:48px;height:48px;border-radius:50%;">
+      <div><strong>Equipe Acadêmica</strong><br><span class="texto-suave">Arquitetura &amp; Cloud Firestore</span></div>
+    </div>
+  </div>
+  <div class="tech-badges" style="margin-top: 1.25rem;">
+    <span class="badge">Python / Flask</span>
+    <span class="badge badge-azul">Firebase Firestore</span>
+    <span class="badge badge-cinza">Jinja2</span>
+    <span class="badge badge-cinza">Chart.js</span>
+  </div>
+</section>
+{% endblock %}

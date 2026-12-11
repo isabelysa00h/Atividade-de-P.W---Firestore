@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block titulo %}Perfil · Portal Saúde & Bem-Estar{% endblock %}
+{% block conteudo %}
+<div class="auth-wrap">
+  <div class="card auth-card largo">
+    <div class="perfil-topo">
+      <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="">
+      <div>
+        <strong style="font-size:1.1rem;">{{ usuario.nome }}</strong>
+        <span class="badge {{ 'badge-azul' if usuario.role == 'admin' }}" style="margin-left:0.4rem;">Perfil: {{ usuario.role }}</span><br>
+        <span class="texto-suave">{{ usuario.email }} · Membro desde {{ usuario.data_cadastro | data_br }}</span>
+      </div>
+    </div>
+
+    <h2 style="margin-top:0; color: var(--verde-escuro);">Dados cadastrais e biométricos</h2>
+    <p class="card-sub">Esses valores alimentam os cálculos de IMC e Percentual de Gordura. Peso ideal estimado: {{ ideal.central }} kg (faixa {{ ideal.minimo }} – {{ ideal.maximo }} kg).</p>
+
+    <form method="post" action="{{ url_for('user.perfil') }}" class="stack">
+      <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token() }}">
+      <div class="form-grid">
+        <div class="campo largo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" value="{{ usuario.nome }}" required minlength="2" maxlength="120">
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" value="{{ usuario.email }}" disabled>
+          <span class="ajuda">O e-mail é o identificador de acesso e não pode ser alterado aqui.</span>
+        </div>
+        <div class="campo">
+          <label for="idade">Idade</label>
+          <input type="number" id="idade" name="idade" min="1" max="120" value="{{ usuario.idade }}" required>
+        </div>
+        <div class="campo">
+          <label for="sexo">Sexo</label>
+          <select id="sexo" name="sexo" required>
+            <option value="masculino" {{ 'selected' if usuario.sexo == 1 }}>Masculino</option>
+            <option value="feminino" {{ 'selected' if usuario.sexo == 0 }}>Feminino</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="altura">Altura (m)</label>
+          <input type="number" id="altura" name="altura" step="0.01" min="0.5" max="2.5" value="{{ usuario.altura }}" required>
+        </div>
+      </div>
+
+      <fieldset style="border:1px solid var(--borda); border-radius:12px; padding:1rem;">
+        <legend style="font-weight:600; padding: 0 0.4rem;">Redefinir senha (opcional)</legend>
+        <div class="form-grid">
+          <div class="campo">
+            <label for="senha_atual">Senha atual</label>
+            <div class="senha-wrapper">
+              <input type="password" id="senha_atual" name="senha_atual" autocomplete="current-password" data-caps-alerta="aviso-caps-atual">
+              <button type="button" class="btn-olho" data-toggle-senha="senha_atual" aria-label="Mostrar senha">👁</button>
+            </div>
+            <div id="aviso-caps-atual" class="alerta-caps" role="alert">⚠️ Caps Lock ativado!</div>
+          </div>
+          <div class="campo">
+            <label for="nova_senha">Nova senha</label>
+            <div class="senha-wrapper">
+              <input type="password" id="nova_senha" name="nova_senha" minlength="6" autocomplete="new-password" data-caps-alerta="aviso-caps-nova">
+              <button type="button" class="btn-olho" data-toggle-senha="nova_senha" aria-label="Mostrar senha">👁</button>
+            </div>
+            <div id="aviso-caps-nova" class="alerta-caps" role="alert">⚠️ Caps Lock ativado!</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <button class="btn btn-bloco" type="submit">Salvar Alterações</button>
+    </form>
+
+    <div class="zona-perigo">
+      <h3 style="margin:0 0 0.4rem; color: var(--perigo);">Desativar conta</h3>
+      <p class="texto-suave" style="margin-top:0;">A desativação é reversível pelo administrador: seus dados são mantidos, mas você não conseguirá mais entrar.</p>
+      <form method="post" action="{{ url_for('user.desativar_conta') }}" data-confirmar="Tem certeza que deseja desativar sua conta?">
+        <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token() }}">
+        <label class="check" style="margin-bottom:0.75rem;">
+          <input type="checkbox" name="confirmar" value="sim" required> Entendo que vou perder o acesso ao portal.
+        </label>
+        <button class="btn btn-perigo" type="submit">Desativar Conta (Soft Delete)</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

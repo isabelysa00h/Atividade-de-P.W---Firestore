@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ codigo }} · Portal Saúde & Bem-Estar{% endblock %}
+{% block conteudo %}
+<section class="card erro-card">
+  <p class="erro-codigo">{{ codigo }}</p>
+  <h2 style="color: var(--verde-escuro);">{{ titulo }}</h2>
+  <p class="texto-suave">{{ mensagem }}</p>
+  <a class="btn" href="{{ url_for('user.dashboard') if usuario_sessao else url_for('public.index') }}">
+    {{ 'Voltar ao Meu Painel' if usuario_sessao else 'Voltar ao início' }}
+  </a>
+</section>
+{% endblock %}

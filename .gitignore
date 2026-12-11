@@ -1,1 +1,21 @@
+venv/
+.venv/
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Segredos e credenciais
+.env
+.env.*
+!.env.example
+firebase-credentials.json
+*firebase*adminsdk*.json
+serviceAccountKey.json
+
+# Uploads locais (fotos dos usuários não vão para o Git)
+static/uploads/evolucao/*
+!static/uploads/evolucao/.gitkeep
+
+# Sistema
+.DS_Store
+

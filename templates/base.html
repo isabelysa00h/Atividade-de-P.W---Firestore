@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal Saúde & Bem-Estar: IMC, gordura corporal, metas e evolução fotográfica.">
+  <title>{% block titulo %}Portal Saúde & Bem-Estar{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <main class="container">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% if mensagens %}
+        <div class="alertas" role="status">
+          {% for categoria, texto in mensagens %}
+            <div class="alerta alerta-{{ categoria }}">{{ texto }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="footer">© {{ ano_atual }} Portal Saúde & Bem-Estar</footer>
+
+  <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
