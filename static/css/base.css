@@ -1,18 +1,18 @@
 /* Estilos globais: variáveis, layout, navbar, rodapé e alertas */
 :root {
-  --marrom: #5c3d2e;
-  --rosa-claro: #fbe4ea;
-  --rosa-medio: #f2c4d1;
-  --rosa-forte: #c2587d;
-  --marrom-hover: #3f281e;
-  --fundo: #fdf5f7;
-  --texto: #3d2a22;
-  --texto-suave: #8a6f66;
+  --marrom: #6b4536;
+  --rosa-claro: #fcebf0;
+  --rosa-medio: #f5cad6;
+  --rosa-forte: #c65d86;
+  --marrom-hover: #4f3227;
+  --fundo: #fef7f8;
+  --texto: #45302a;
+  --texto-suave: #8f7470;
   --branco: #ffffff;
-  --borda: #efd3dc;
+  --borda: #f1d9e1;
   --perigo: #b02a37;
-  --aviso: #6d5600;
-  --sombra: 0 6px 20px rgba(92, 61, 46, 0.10);
+  --aviso: #8a6d00;
+  --sombra: 0 6px 20px rgba(107, 69, 54, 0.10);
   --raio: 14px;
 }
 
