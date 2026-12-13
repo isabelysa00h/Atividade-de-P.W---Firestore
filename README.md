@@ -39,7 +39,3 @@ portal-saude/
 └── .env.example
 ```
 
-
-
-ura, basta ajustar `FAIXAS_GORDURA` em `services/saude_service.py`.
-
