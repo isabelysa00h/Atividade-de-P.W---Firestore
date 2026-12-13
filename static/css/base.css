@@ -1,17 +1,18 @@
 /* Estilos globais: variáveis, layout, navbar, rodapé e alertas */
 :root {
-  --verde-escuro: #0f5132;
-  --verde: #198754;
-  --verde-claro: #d1e7dd;
-  --verde-hover: #0b3d26;
-  --fundo: #eef3f0;
-  --texto: #1f2a24;
-  --texto-suave: #5b6b62;
+  --marrom: #5c3d2e;
+  --rosa-claro: #fbe4ea;
+  --rosa-medio: #f2c4d1;
+  --rosa-forte: #c2587d;
+  --marrom-hover: #3f281e;
+  --fundo: #fdf5f7;
+  --texto: #3d2a22;
+  --texto-suave: #8a6f66;
   --branco: #ffffff;
-  --borda: #cfdcd4;
+  --borda: #efd3dc;
   --perigo: #b02a37;
   --aviso: #8a6d00;
-  --sombra: 0 6px 20px rgba(15, 81, 50, 0.08);
+  --sombra: 0 6px 20px rgba(92, 61, 46, 0.10);
   --raio: 14px;
 }
 
@@ -29,7 +30,7 @@ body {
   flex-direction: column;
 }
 
-a { color: var(--verde); text-decoration: none; }
+a { color: var(--rosa-forte); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 main.container {
@@ -42,7 +43,7 @@ main.container {
 
 /* ---------- Navbar ---------- */
 .navbar {
-  background: var(--verde-escuro);
+  background: var(--marrom);
   color: var(--branco);
   padding: 0.85rem 1.25rem;
   position: sticky;
@@ -90,14 +91,14 @@ main.container {
   font-size: 0.95rem;
   border: 1px solid transparent;
 }
-.alerta-success { background: #d1e7dd; color: #0f5132; border-color: #badbcc; }
+.alerta-success { background: #fbe4ea; color: #5c3d2e; border-color: #f2c4d1; }
 .alerta-danger { background: #f8d7da; color: #842029; border-color: #f5c2c7; }
 .alerta-warning { background: #fff3cd; color: #664d03; border-color: #ffecb5; }
-.alerta-info { background: #cff4fc; color: #055160; border-color: #b6effb; }
+.alerta-info { background: #f7e8ec; color: #5c3d2e; border-color: #efd3dc; }
 
 /* ---------- Rodapé ---------- */
 .footer {
-  background: var(--verde-escuro);
+  background: var(--marrom);
   color: rgba(255, 255, 255, 0.85);
   text-align: center;
   padding: 1rem;
