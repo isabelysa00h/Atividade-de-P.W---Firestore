@@ -2,7 +2,7 @@
 
 /* ---------- Hero ---------- */
 .hero {
-  background: linear-gradient(135deg, #6b4536 0%, #b07a6a 55%, #eaaabd 100%);
+  background: linear-gradient(135deg, #9c144f 0%, #b92e6f 55%, #eaaabd 100%);
   color: var(--branco);
   border-radius: 20px;
   padding: 3rem 2rem;
